@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2112 — Reality Club | Lyric Animation</title>
+<style>
+  * { box-sizing: border-box; }
+  :root { --red: #ef2638; --red2: #bd172b; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #09090d; color: white; font-family: Arial, Helvetica, sans-serif;
+    padding: 18px;
+  }
+  .layout { width: min(100%, 460px); }
+  .stage {
+    position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 70%, rgba(125,34,45,.18), transparent 55%),
+      linear-gradient(135deg, #15151d, #08090e 70%);
+    border: 1px solid #34313a; box-shadow: 0 18px 60px #0009;
+  }
+  /* VS-Code-inspired editor background */
+  .editor {
+    position: absolute; inset: 0; display: grid;
+    grid-template-columns: 27px 1fr; opacity: .82;
+    filter: blur(.15px);
+  }
+  .activity { background: #171820; border-right: 1px solid #30313a; }
+  .activity:before {
+    content: "▣\A⌕\A⑂\A▤\A⚙"; white-space: pre; display: block;
+    color: #777b8b; font-size: 13px; line-height: 42px; text-align: center; padding-top: 8px;
+  }
+  .code-area { background: linear-gradient(180deg,#171821,#11121a); padding: 14px 8px; overflow: hidden; }
+  .tabs { color: #a7a8b5; font: 8px monospace; border-bottom: 1px solid #363743; padding: 0 0 8px; }
+  .code { margin-top: 13px; color: #b7bac8; font: 8px/1.8 Consolas, monospace; white-space: pre; opacity: .9; }
+  .pink { color: #e879a5; } .blue { color: #77b9df; } .green { color: #9ccf9a; } .yellow { color: #e7c77b; }
+  .editor:after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 35%,rgba(7,7,12,.18),#08090e 100%); pointer-events:none; }
+  .grain { position:absolute; inset:0; pointer-events:none; opacity:.13; background-image:radial-gradient(#fff 0.5px,transparent .7px); background-size:5px 5px; mix-blend-mode:screen; }
+  .particle { position:absolute; width:4px; height:4px; background:#f13b4d; opacity:.65; box-shadow:0 0 9px #f13b4d; animation:fall linear infinite; }
+  @keyframes fall { from { transform:translateY(-20px) rotate(0); } to { transform:translateY(850px) rotate(260deg); } }
+  .lyric-box {
+    position:absolute; z-index:3; display:flex; align-items:center; justify-content:center;
+    text-align:center; padding:18px 15px; min-width: 38%; max-width: 62%;
+    min-height: 82px; background:linear-gradient(145deg,#f02c3d,#cf1e32);
+    color:#fff; font-weight:800; font-size:clamp(13px,3.7vw,19px); line-height:1.22;
+    letter-spacing:-.35px; box-shadow:0 12px 28px #0008, inset 0 1px 0 #ffffff30;
+    opacity:0; transform:translateY(16px) scale(.88);
+    transition:opacity .45s ease, transform .55s cubic-bezier(.2,.8,.2,1);
+  }
+  .lyric-box.show { opacity:1; transform:translateY(0) scale(1); }
+  .lyric-box.hide { opacity:0; transform:translateY(-10px) scale(.92); }
+  .top-label {
+    position:absolute; z-index:2; top:15px; left:15px; color:#e3e3e9;
+    font:9px Consolas,monospace; letter-spacing:1.5px; opacity:.65;
+  }
+  .bottom {
+    position:absolute; z-index:2; bottom:20px; left:0; right:0; text-align:center;
+    text-shadow:0 2px 8px #000; pointer-events:none;
+  }
+  .song { font-size:13px; font-weight:700; letter-spacing:.4px; }
+  .artist { margin-top:5px; font-size:10px; color:#b9bac4; letter-spacing:1.4px; }
+  .controls { display:flex; gap:9px; align-items:center; margin-top:14px; }
+  button {
+    border:1px solid #4a3b42; background:#21151b; color:#fff; border-radius:8px;
+    padding:10px 15px; font-weight:700; cursor:pointer;
+  }
+  button:hover { background:#38202a; }
+  .hint { color:#a6a4ad; font-size:11px; line-height:1.5; margin-top:10px; }
+  input { accent-color:#e92c40; flex:1; min-width:0; }
+  .time { color:#aaa; font:11px monospace; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <div class="stage" id="stage">
+    <div class="editor">
+      <div class="activity"></div>
+      <div class="code-area">
+        <div class="tabs">●  lyrics.js &nbsp;&nbsp; ×</div>
+        <div class="code"><span class="pink">const</span> song = {
+  <span class="blue">title</span>: <span class="green">"2112"</span>,
+  <span class="blue">artist</span>: <span class="green">"Reality Club"</span>,
+  <span class="blue">lyrics</span>: [
+    <span class="yellow">"She said to me"</span>,
+    <span class="yellow">"And I said to her"</span>,
+    <span class="yellow">"To hold back each other's true fate"</span>,
+    <span class="yellow">"Is not of our nature"</span>,
+    <span class="yellow">"Let's be mature"</span>,
+    <span class="yellow">"Maybe you weren't made for me"</span>,
+    <span class="yellow">"Nor I for you"</span>,
+    <span class="yellow">"But I'd be damn lying"</span>,
+    <span class="yellow">"If I think that that's true"</span>
+  ]
+};
+
+<span class="pink">function</span> <span class="blue">showLyrics</span>() {
+  <span class="pink">return</span> song.lyrics;
+}</div>
+      </div>
+    </div>
+    <div class="top-label">EXPLORER &nbsp; / &nbsp; LYRICS.JS</div>
+    <div id="particles"></div>
+    <div id="box" class="lyric-box"></div>
+    <div class="bottom">
+      <div class="song">2112</div>
+      <div class="artist">REALITY CLUB</div>
+    </div>
+    <div class="grain"></div>
+  </div>
+  <div class="controls">
+    <button id="play">▶ Play animation</button>
+    <button id="restart">↻ Restart</button>
+    <span class="time" id="counter">0 / 9</span>
+  </div>
+  <div class="controls">
+    <span class="time">Tempo</span>
+    <input id="tempo" type="range" min="1.5" max="4.5" step=".25" value="2.7">
+    <span class="time" id="tempoValue">2.7s</span>
+  </div>
+  <p class="hint">Tekan Play untuk melihat kotak lirik muncul bergantian. Geser Tempo untuk mengatur lama tiap kotak. Ini animasi visual saja—belum memakai audio lagu.</p>
+</div>
+<script>
+const lyrics = [
+  "She said to me",
+  "And I said to her",
+  "To hold back each other's true fate",
+  "Is not of our nature",
+  "Let's be mature",
+  "Maybe you weren't made for me",
+  "Nor I for you",
+  "But I'd be damn lying",
+  "If I think that that's true"
+];
+const stage = document.getElementById('stage');
+const box = document.getElementById('box');
+const play = document.getElementById('play');
+const restart = document.getElementById('restart');
+const counter = document.getElementById('counter');
+const tempo = document.getElementById('tempo');
+const tempoValue = document.getElementById('tempoValue');
+let index = 0, timer = null, playing = false;
+const positions = [
+  [8, 35], [51, 17], [10, 57], [52, 39], [29, 24],
+  [7, 43], [53, 58], [31, 16], [43, 42]
+];
+function showLine(i) {
+  const [left, top] = positions[i % positions.length];
+  box.classList.remove('show');
+  box.classList.add('hide');
+  setTimeout(() => {
+    box.textContent = lyrics[i];
+    box.style.left = left + '%';
+    box.style.top = top + '%';
+    box.style.minWidth = (lyrics[i].length > 25 ? '55%' : '39%');
+    box.classList.remove('hide');
+    box.classList.add('show');
+    counter.textContent = (i + 1) + ' / ' + lyrics.length;
+  }, 250);
+}
+function stop() { clearTimeout(timer); timer = null; playing = false; play.textContent = '▶ Play animation'; }
+function step() {
+  if (!playing) return;
+  if (index >= lyrics.length) { stop(); return; }
+  showLine(index++);
+  timer = setTimeout(step, Number(tempo.value) * 1000);
+}
+play.addEventListener('click', () => {
+  if (playing) { stop(); return; }
+  if (index >= lyrics.length) index = 0;
+  playing = true; play.textContent = 'Ⅱ Pause'; step();
+});
+restart.addEventListener('click', () => {
+  stop(); index = 0; box.classList.remove('show'); box.classList.add('hide');
+  counter.textContent = '0 / 9';
+});
+tempo.addEventListener('input', () => tempoValue.textContent = Number(tempo.value).toFixed(2).replace(/0+$/,'').replace(/\.$/,'') + 's');
+const particles = document.getElementById('particles');
+for (let i=0; i<32; i++) {
+  const p = document.createElement('i'); p.className = 'particle';
+  p.style.left = Math.random()*100 + '%';
+  p.style.top = (-Math.random()*100) + 'px';
+  p.style.animationDuration = (5+Math.random()*9) + 's';
+  p.style.animationDelay = (-Math.random()*12) + 's';
+  p.style.opacity = (.2+Math.random()*.55);
+  particles.appendChild(p);
+}
+</script>
+</body>
+</html>
